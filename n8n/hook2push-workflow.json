@@ -1,0 +1,49 @@
+{
+  "name": "Push with hook2push",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "id": "9b0e3c1a-1f4e-4a53-9f0e-2f1d7c1e8a01"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hook2push.com/h/YOUR_TOKEN",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ title: 'n8n: ' + $workflow.name, body: 'Finished at ' + $now.toFormat('HH:mm') }) }}",
+        "options": {
+          "timeout": 3000
+        }
+      },
+      "name": "Send push (hook2push)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 0],
+      "id": "9b0e3c1a-1f4e-4a53-9f0e-2f1d7c1e8a02",
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Send push (hook2push)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

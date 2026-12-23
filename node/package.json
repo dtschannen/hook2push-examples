@@ -1,0 +1,13 @@
+{
+  "name": "hook2push-node-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "send": "node send.ts",
+    "check": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.0"
+  }
+}
